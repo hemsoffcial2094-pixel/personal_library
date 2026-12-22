@@ -1,0 +1,483 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./film-shelf.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f6f1e7;
+  --foreground: #241f19;
+  --card: #fffcf5;
+  --card-foreground: #241f19;
+  --popover: #fffcf5;
+  --popover-foreground: #241f19;
+  --primary: #7c4f1f;
+  --primary-foreground: #fff9ef;
+  --secondary: #ebe3d4;
+  --secondary-foreground: #2c251e;
+  --muted: #eee7da;
+  --muted-foreground: #665a4c;
+  --accent: #eadcc4;
+  --accent-foreground: #2a1f13;
+  --destructive: #b8433a;
+  --destructive-foreground: #fff8f5;
+  --border: #dcd1bf;
+  --input: #cfc2ad;
+  --ring: #a26a2c;
+  --radius: 0.625rem;
+  --shadow-soft: 0 1px 2px rgb(40 28 16 / 0.06), 0 12px 32px -18px rgb(40 28 16 / 0.25);
+  --reader-bg: #ebe4d6;
+  --reader-surface: #f6f1e7;
+  --reader-border: #d5c8b4;
+  --reader-text: #2a241d;
+  --reader-muted: #6f6253;
+}
+
+.dark {
+  --background: #0d0c0b;
+  --foreground: #ece5d8;
+  --card: #151311;
+  --card-foreground: #ece5d8;
+  --popover: #191614;
+  --popover-foreground: #ece5d8;
+  --primary: #c99a58;
+  --primary-foreground: #1a1209;
+  --secondary: #211d19;
+  --secondary-foreground: #e7dfd2;
+  --muted: #1c1916;
+  --muted-foreground: #a79d8e;
+  --accent: #2a231c;
+  --accent-foreground: #f3e9d8;
+  --destructive: #b8433a;
+  --destructive-foreground: #fff8f5;
+  --border: #2b2621;
+  --input: #352e27;
+  --ring: #c99a58;
+  --shadow-soft: 0 1px 1px rgb(0 0 0 / 0.3), 0 18px 40px -24px rgb(0 0 0 / 0.8);
+  --reader-bg: #12100e;
+  --reader-surface: #191614;
+  --reader-border: #2e2822;
+  --reader-text: #ece5d8;
+  --reader-muted: #a79d8e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-soft: var(--shadow-soft);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    min-height: 100svh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(201 154 88 / 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--foreground) 22%, transparent) transparent;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+
+  .reading-theme {
+    background-color: var(--reader-bg);
+    color: var(--reader-text);
+  }
+
+  .reading-theme[data-reader-theme="paper"] {
+    --reader-bg: #e9e2d4;
+    --reader-surface: #f7f2e8;
+    --reader-border: #d3c5b0;
+    --reader-text: #2a241d;
+    --reader-muted: #6f6253;
+    --reader-page-ring: rgb(60 45 28 / 0.22);
+  }
+
+  .reading-theme[data-reader-theme="sepia"] {
+    --reader-bg: #cdb795;
+    --reader-surface: #e2d0b1;
+    --reader-border: #b49c77;
+    --reader-text: #3a2b1a;
+    --reader-muted: #6d5940;
+    --reader-page-ring: rgb(70 50 25 / 0.26);
+  }
+
+  .reading-theme[data-reader-theme="ink"] {
+    --reader-bg: #11100e;
+    --reader-surface: #1a1815;
+    --reader-border: #2e2923;
+    --reader-text: #ece5d8;
+    --reader-muted: #a79d8e;
+    --reader-page-ring: rgb(0 0 0 / 0.6);
+  }
+
+  .pdf-page-shadow {
+    box-shadow:
+      0 0 0 1px var(--reader-page-ring, rgb(0 0 0 / 0.16)),
+      0 18px 45px -20px rgb(0 0 0 / 0.45);
+  }
+
+  .stack-line {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 27px,
+      color-mix(in srgb, var(--foreground) 9%, transparent) 27px,
+      color-mix(in srgb, var(--foreground) 9%, transparent) 28px
+    );
+  }
+}
+
+/* Landing 3D curved gallery carousel (three.js) */
+.gallery-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000000;
+  user-select: none;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.gallery-carousel * {
+  cursor: none !important;
+}
+
+.gallery-carousel:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+
+.gallery-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-carousel .cursor-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+}
+
+.gallery-carousel .cursor-outer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.gallery-carousel.is-pointer-inside .cursor-inner {
+  opacity: 1;
+}
+
+.gallery-carousel.is-hovering .cursor-outer {
+  width: 48px;
+  height: 48px;
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.gallery-carousel.is-dragging .cursor-outer {
+  width: 24px;
+  height: 24px;
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+@media (hover: none) {
+  .gallery-carousel * {
+    cursor: auto !important;
+  }
+
+  .gallery-carousel .cursor-inner,
+  .gallery-carousel .cursor-outer {
+    display: none;
+  }
+}
+
+/* Reader text layer: keeps selectable spans positioned exactly over the rendered canvas. */
+.pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  text-align: initial;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: transparent;
+  z-index: 2;
+  opacity: 1;
+  color-scheme: only light;
+}
+
+.pdf-text-layer :is(span, br) {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.pdf-text-layer > :not(.markedContent),
+.pdf-text-layer .markedContent span:not(.markedContent) {
+  z-index: 1;
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor, 1) * var(--min-font-size));
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv, 1));
+}
+
+.pdf-text-layer .markedContent {
+  display: contents;
+}
+
+.pdf-text-layer span[role="img"] {
+  user-select: none;
+  cursor: default;
+}
+
+.pdf-text-layer ::selection {
+  background: rgb(93 148 214 / 0.4);
+}
+
+.pdf-text-layer br::selection {
+  background: transparent;
+}
+
+/* Safe Markdown preview and note export styling */
+.markdown-body {
+  overflow-wrap: anywhere;
+}
+
+.markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.markdown-body > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--foreground);
+  margin: 1.25em 0 0.5em;
+}
+
+.markdown-body h1 {
+  font-size: 1.75rem;
+}
+
+.markdown-body h2 {
+  font-size: 1.4rem;
+}
+
+.markdown-body h3 {
+  font-size: 1.15rem;
+}
+
+.markdown-body p {
+  margin: 0.65em 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0.65em 0;
+  padding-left: 1.35rem;
+}
+
+.markdown-body ul {
+  list-style: disc;
+}
+
+.markdown-body ol {
+  list-style: decimal;
+}
+
+.markdown-body li {
+  margin: 0.25em 0;
+}
+
+.markdown-body blockquote {
+  margin: 0.9em 0;
+  border-left: 2px solid var(--primary);
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.1em;
+  font-style: italic;
+}
+
+.markdown-body a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.markdown-body code {
+  border-radius: 0.25rem;
+  background: var(--muted);
+  padding: 0.1rem 0.3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+}
+
+.markdown-body pre {
+  margin: 0.8em 0;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--muted);
+  padding: 0.8rem 0.9rem;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.markdown-body hr {
+  margin: 1.25em 0;
+  border-color: var(--border);
+}
+
+.markdown-body strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Scroll background: let the frames show behind every page. */
+html.cine { background: #000; }
+html.cine body,
+html.cine .bg-background:not(input, button, textarea) { background-color: transparent; }
+html.cine .bg-card { background-color: rgb(12 10 9 / 0.72); backdrop-filter: blur(10px); }
+html.cine main > * { text-shadow: 0 1px 8px rgb(0 0 0 / 0.8); }
